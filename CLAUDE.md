@@ -1,9 +1,9 @@
 # GlioMODA
 
-Python package `gliomoda` (Poetry): glioma segmentation for BraTS-preprocessed images (co-registered to T1c, skull-stripped, registered to the SRI-24 atlas), see the data requirements in the README.
+Python package `gliomoda` (Poetry): a segmentation model that is trained on BraTS-preprocessed images (typically co-registered to T1c, skull-stripped and registered to the SRI-24 atlas), see the data requirements in the README. Main entry points: `Inferer` and `ModelHandler` (`gliomoda/model_handler.py`).
 
 ## Layout
-- `gliomoda/`: package. `tests/`: pytest suite. `test.py`: usage example. `docs/source/`: Sphinx documentation. `CONTRIBUTING.md`.
+- `gliomoda/`: package. `tests/`: pytest suite. `test.py`: a two-line snippet that creates a `ModelHandler`, not part of the pytest suite. `docs/source/`: Sphinx documentation. `CONTRIBUTING.md`.
 
 ## Commands
 ```bash
@@ -20,6 +20,6 @@ Python ^3.10. Versions come from git tags (poetry-dynamic-versioning).
 
 - This repository is public, so everything you write here is public. Never quote patient data, credentials or private information about people.
 - Claude only reviews and answers in this repository, it does not push to branches.
-- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: it is done automatically by black (a maintainer comments `/format` on the pull request).
+- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: the lint workflow checks it with black, and a separate autoformat workflow fixes it. Never write a slash command (a word that starts with `/`) in a comment, because comments can trigger that workflow.
 - Check the numerics of image code: array axes and orientation, voxel spacing, dtype and value range, and whether label maps stay integer-valued.
-- Check that a change keeps the public API and the documented behavior (README, `docs/`) consistent, and that new behavior has a test.
+- Check that a change keeps the public API and the documented behavior (README and the Sphinx documentation in `docs/source`, where the repository has one) consistent, and that new behavior has a test.
