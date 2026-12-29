@@ -76,10 +76,9 @@ IMGS_TO_MODE_DICT = {
 
 """Dictionary mapping tuples of booleans representing presence of the modality in order [T1C, FLAIR, T1, T2] to InferenceMode values."""
 
-ZENODO_RECORD_URL = "https://zenodo.org/api/records/14989866"
+ZENODO_RECORD_ID = "14989866"
 WEIGHTS_FOLDER = Path(__file__).parent / "weights"
-WEIGHTS_DIR_PATTERN = "weights_v*.*.*"
-"""Directory name pattern to store model weights. E.g. weights_v1.0.0"""
+"""Folder that stores the model weights, in subfolders such as weights_v1.0.0"""
 
 ATLAS_SPACE_SHAPE = (240, 240, 155)
 """Standard shape of the atlas space."""
